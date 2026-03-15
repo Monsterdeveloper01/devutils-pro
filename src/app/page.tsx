@@ -1,65 +1,105 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { 
+  FileJson, 
+  Lock, 
+  ArrowRightLeft, 
+  Link as LinkIcon,
+  Code,
+  Zap
+} from 'lucide-react'
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+
+const tools = [
+  {
+    name: 'JSON Formatter',
+    description: 'Format, validate, and beautify JSON data instantly',
+    icon: FileJson,
+    href: '/tools/json',
+    color: 'text-blue-500',
+    bg: 'bg-blue-50'
+  },
+  {
+    name: 'JWT Decoder',
+    description: 'Decode and inspect JWT tokens payload',
+    icon: Lock,
+    href: '/tools/jwt',
+    color: 'text-green-500',
+    bg: 'bg-green-50'
+  },
+  {
+    name: 'Base64 Converter',
+    description: 'Encode and decode Base64 strings',
+    icon: ArrowRightLeft,
+    href: '/tools/base64',
+    color: 'text-purple-500',
+    bg: 'bg-purple-50'
+  },
+  {
+    name: 'URL Encoder',
+    description: 'Encode and decode URL parameters',
+    icon: LinkIcon,
+    href: '/tools/url',
+    color: 'text-orange-500',
+    bg: 'bg-orange-50'
+  }
+]
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+      {/* Hero */}
+      <div className="container mx-auto px-4 py-20 text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-medium mb-6">
+          <Zap className="w-4 h-4" />
+          <span>100% Free • No Login Required • No Ads</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        
+        <h1 className="text-5xl font-bold text-gray-900 mb-6">
+          Developer Tools That Just <span className="text-blue-600">Work</span>
+        </h1>
+        
+        <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-12">
+          Essential utilities for developers. Format JSON, decode JWT, convert Base64, and more. 
+          Fast, secure, and runs entirely in your browser.
+        </p>
+
+        <div className="flex gap-4 justify-center">
+          <Link 
+            href="#tools"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <Code className="w-5 h-5" />
+            Start Using Tools
+          </Link>
         </div>
-      </main>
-    </div>
-  );
+      </div>
+
+      {/* Tools Grid */}
+      <div id="tools" className="container mx-auto px-4 pb-20">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {tools.map((tool) => (
+            <Link key={tool.name} href={tool.href}>
+              <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer border-2 hover:border-blue-200">
+                <CardHeader>
+                  <div className={`w-12 h-12 rounded-lg ${tool.bg} flex items-center justify-center mb-4`}>
+                    <tool.icon className={`w-6 h-6 ${tool.color}`} />
+                  </div>
+                  <CardTitle className="text-lg">{tool.name}</CardTitle>
+                  <CardDescription>{tool.description}</CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="border-t py-8 text-center text-gray-500 text-sm">
+        <p>© 2024 DevUtils Pro. Built with Next.js & ❤️</p>
+        <p className="mt-2">
+          <a href="#" className="text-blue-600 hover:underline">Pro Version Coming Soon</a>
+        </p>
+      </footer>
+    </main>
+  )
 }
